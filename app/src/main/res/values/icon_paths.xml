@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Shape data for the Boohat launcher icon, shared by the colour icon (ic_launcher_foreground)
+    and the single-colour themed icon (ic_launcher_monochrome). 108x108 adaptive-icon grid.
+-->
+<resources>
+    <!-- barbell bar: through the plates, bent up over the head as the headband -->
+    <string name="bh_icon_bar" translatable="false">M36,56 L24.6,56 Q22.4,56 22.4,53.8 A31.6,29.8 0 0,1 85.6,53.8 Q85.6,56 83.4,56 L72,56</string>
+
+    <!-- each side, outside in: small plate, two big plates, collar -->
+    <string name="bh_icon_plates" translatable="false">
+        M25,49 h1 a0.8,0.8 0 0,1 0.8,0.8 v12.4 a0.8,0.8 0 0,1 -0.8,0.8 h-1 a0.8,0.8 0 0,1 -0.8,-0.8 v-12.4 a0.8,0.8 0 0,1 0.8,-0.8 Z
+        M28.4,44 h1.2 a1.2,1.2 0 0,1 1.2,1.2 v21.6 a1.2,1.2 0 0,1 -1.2,1.2 h-1.2 a1.2,1.2 0 0,1 -1.2,-1.2 v-21.6 a1.2,1.2 0 0,1 1.2,-1.2 Z
+        M32.4,44 h1.2 a1.2,1.2 0 0,1 1.2,1.2 v21.6 a1.2,1.2 0 0,1 -1.2,1.2 h-1.2 a1.2,1.2 0 0,1 -1.2,-1.2 v-21.6 a1.2,1.2 0 0,1 1.2,-1.2 Z
+        M35.7,52.4 h0.8 a0.5,0.5 0 0,1 0.5,0.5 v6.2 a0.5,0.5 0 0,1 -0.5,0.5 h-0.8 a0.5,0.5 0 0,1 -0.5,-0.5 v-6.2 a0.5,0.5 0 0,1 0.5,-0.5 Z
+        M82,49 h1 a0.8,0.8 0 0,1 0.8,0.8 v12.4 a0.8,0.8 0 0,1 -0.8,0.8 h-1 a0.8,0.8 0 0,1 -0.8,-0.8 v-12.4 a0.8,0.8 0 0,1 0.8,-0.8 Z
+        M78.4,44 h1.2 a1.2,1.2 0 0,1 1.2,1.2 v21.6 a1.2,1.2 0 0,1 -1.2,1.2 h-1.2 a1.2,1.2 0 0,1 -1.2,-1.2 v-21.6 a1.2,1.2 0 0,1 1.2,-1.2 Z
+        M74.4,44 h1.2 a1.2,1.2 0 0,1 1.2,1.2 v21.6 a1.2,1.2 0 0,1 -1.2,1.2 h-1.2 a1.2,1.2 0 0,1 -1.2,-1.2 v-21.6 a1.2,1.2 0 0,1 1.2,-1.2 Z
+        M71.5,52.4 h0.8 a0.5,0.5 0 0,1 0.5,0.5 v6.2 a0.5,0.5 0 0,1 -0.5,0.5 h-0.8 a0.5,0.5 0 0,1 -0.5,-0.5 v-6.2 a0.5,0.5 0 0,1 0.5,-0.5 Z
+    </string>
+
+    <!-- grip knurling on top of the bar -->
+    <string name="bh_icon_knurl" translatable="false">M48.65,23.2 h0.7 v3 h-0.7 Z M51.15,22.8 h0.7 v3 h-0.7 Z M53.65,22.7 h0.7 v3 h-0.7 Z M56.15,22.8 h0.7 v3 h-0.7 Z M58.65,23.2 h0.7 v3 h-0.7 Z</string>
+
+    <!-- angular cranium with cheekbones; eye sockets, brow notch, nasal cavity, cheek hollows and gaps between the upper teeth are cut out (fillType evenOdd) -->
+    <string name="bh_icon_cranium" translatable="false">
+        M54,30.5 L62.5,32 L69.5,36.5 L73,43.5 L73.2,50 L71,56.5 L73.6,60.2 L70.4,64.6 L66.8,66.4 L65.8,71 L42.2,71 L41.2,66.4 L37.6,64.6 L34.4,60.2 L37,56.5 L34.8,50 L35,43.5 L38.5,36.5 L45.5,32 Z
+        M39.2,49.2 L51.8,52.2 L51,56.4 C50.4,57.8 48.6,58.6 46.6,58.6 L43.2,58.2 C40.8,57.8 39.2,55.8 39,53.4 Z
+        M68.8,49.2 L56.2,52.2 L57,56.4 C57.6,57.8 59.4,58.6 61.4,58.6 L64.8,58.2 C67.2,57.8 68.8,55.8 69,53.4 Z
+        M52.4,48.4 L54,51.2 L55.6,48.4 L54,49.4 Z
+        M54,58.2 L56.6,63.4 L55.2,65 L54,64 L52.8,65 L51.4,63.4 Z
+        M36.8,61 L44.6,62.2 L43.8,64 L38.4,63 Z
+        M71.2,61 L63.4,62.2 L64.2,64 L69.6,63 Z
+        M44.95,67 h0.9 v4 h-0.9 Z
+        M48.05,66.8 h0.9 v4.2 h-0.9 Z
+        M51.05,66.7 h0.9 v4.3 h-0.9 Z
+        M53.55,66.7 h0.9 v4.3 h-0.9 Z
+        M56.05,66.7 h0.9 v4.3 h-0.9 Z
+        M59.05,66.8 h0.9 v4.2 h-0.9 Z
+        M62.15,67 h0.9 v4 h-0.9 Z
+    </string>
+
+    <!-- V-shaped jaw, with gaps between the lower teeth cut out (fillType evenOdd) -->
+    <string name="bh_icon_jaw" translatable="false">
+        M41.6,72.4 L66.4,72.4 L67.4,75.2 L64.6,80.4 L58.4,85 L49.6,85 L43.4,80.4 L40.6,75.2 Z
+        M46.75,72.4 h0.9 v3.4 h-0.9 Z
+        M50.15,72.4 h0.9 v3.6 h-0.9 Z
+        M53.55,72.4 h0.9 v3.7 h-0.9 Z
+        M56.95,72.4 h0.9 v3.6 h-0.9 Z
+        M60.35,72.4 h0.9 v3.4 h-0.9 Z
+    </string>
+
+    <!-- crack across the forehead (stroked) -->
+    <string name="bh_icon_crack" translatable="false">M60.4,32.4 L58.8,35.8 L60.6,38.2 L59.2,41.8</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.BooHat" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bh_ink</item>
+        <item name="android:statusBarColor">@color/bh_ink</item>
+        <item name="android:navigationBarColor">@color/bh_ink</item>
+    </style>
+</resources>
