@@ -32,7 +32,20 @@ data class ImportPlan(
     val skippedRows: Int,
     /** The file gave weights in lb (e.g. a Hevy export set to lbs), so imported exercises show lb. */
     val weightsInLbs: Boolean = false,
+    /** The file has weights but never says kg or lb. They're read as kg until [readAsLbs]. */
+    val unitUnknown: Boolean = false,
 ) {
+    /** The same plan with its unlabelled numbers taken as lb instead of kg. */
+    fun readAsLbs(): ImportPlan = if (!unitUnknown) this else copy(
+        weightsInLbs = true,
+        unitUnknown = false,
+        workouts = workouts.map { w ->
+            w.copy(exercises = w.exercises.map { ex ->
+                ex.copy(sets = ex.sets.map { it.copy(weightKg = it.weightKg?.let(CsvImport::lbsToKg)) })
+            })
+        },
+    )
+
     val setCount: Int get() = workouts.sumOf { w -> w.exercises.sumOf { it.sets.size } }
 
     /** Distinct exercise names in the file, first spelling wins. */
@@ -48,6 +61,10 @@ class CsvImportException(message: String) : Exception(message)
 object CsvImport {
 
     private const val LBS_TO_KG = 0.45359237
+
+    internal fun lbsToKg(lbs: Double): Double = round4(lbs * LBS_TO_KG)
+
+    private fun round4(value: Double): Double = Math.round(value * 10_000) / 10_000.0
 
     fun parse(text: String, zone: ZoneId = ZoneId.systemDefault()): ImportPlan {
         val rows = readCsv(text)
@@ -69,10 +86,14 @@ object CsvImport {
         val kgCol = col("weight_kg", "weight_kgs", "kg")
         val lbsCol = col("weight_lbs", "weight_lb", "lbs")
         val weightCol = col("weight")
+        val unitCol = col("weight_unit")
 
         val workouts = LinkedHashMap<Pair<String, Long>, WorkoutBuilder>()
         var skipped = 0
         var badDate: String? = null
+        var kgWeights = 0
+        var lbsWeights = 0
+        var unlabelledWeights = 0
 
         for (row in rows.drop(1)) {
             fun cell(index: Int?): String = index?.let { row.getOrNull(it) }?.trim().orEmpty()
@@ -94,11 +115,24 @@ object CsvImport {
                 skipped++
                 continue
             }
-            val weight = when {
-                cell(kgCol).isNotEmpty() -> number(cell(kgCol))
-                cell(lbsCol).isNotEmpty() -> number(cell(lbsCol))?.times(LBS_TO_KG)
-                else -> number(cell(weightCol))
-            }?.let { Math.round(it * 10_000) / 10_000.0 }?.takeIf { it > 0.0 }
+            // Which unit this row's weight is in: null when the file doesn't say.
+            val (weightText, inLbs) = when {
+                cell(kgCol).isNotEmpty() -> cell(kgCol) to false
+                cell(lbsCol).isNotEmpty() -> cell(lbsCol) to true
+                else -> cell(weightCol) to when (cell(unitCol).lowercase()) {
+                    "kg", "kgs" -> false
+                    "lb", "lbs" -> true
+                    else -> null
+                }
+            }
+            val weight = number(weightText)
+                ?.let { if (inLbs == true) lbsToKg(it) else round4(it) }
+                ?.takeIf { it > 0.0 }
+            if (weight != null) when (inLbs) {
+                true -> lbsWeights++
+                false -> kgWeights++
+                null -> unlabelledWeights++
+            }
 
             val type = cell(typeCol).lowercase()
             val isWarmup = type == "warmup" || type == "warm_up" || type == "warm-up" || type == "w"
@@ -127,7 +161,8 @@ object CsvImport {
                 .map { it.build() }
                 .sortedBy { it.startedAt },
             skippedRows = skipped,
-            weightsInLbs = kgCol == null && lbsCol != null,
+            weightsInLbs = lbsWeights > 0 && kgWeights == 0,
+            unitUnknown = unlabelledWeights > 0 && kgWeights == 0 && lbsWeights == 0,
         )
     }
 
@@ -135,7 +170,7 @@ object CsvImport {
 
     /** Splits CSV text into rows of fields. Handles quotes, "" escapes, line breaks in quotes, BOM and CRLF. */
     internal fun readCsv(text: String): List<List<String>> {
-        val src = text.removePrefix("﻿")
+        val src = text.removePrefix("\uFEFF")
         val delimiter = detectDelimiter(src)
         val rows = mutableListOf<List<String>>()
         val row = mutableListOf<String>()

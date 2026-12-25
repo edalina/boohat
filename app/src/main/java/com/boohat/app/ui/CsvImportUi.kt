@@ -5,6 +5,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -14,6 +15,9 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -31,7 +35,10 @@ import com.boohat.app.data.CsvImportException
 import com.boohat.app.data.ImportPlan
 import com.boohat.app.data.ImportResult
 import com.boohat.app.ui.theme.Accent
+import com.boohat.app.ui.theme.Ink
+import com.boohat.app.ui.theme.Line
 import com.boohat.app.ui.theme.Panel
+import com.boohat.app.ui.theme.Panel2
 import com.boohat.app.ui.theme.TextHi
 import com.boohat.app.ui.theme.TextLo
 import kotlinx.coroutines.Dispatchers
@@ -131,6 +138,8 @@ fun CsvImporter(trigger: @Composable (launch: () -> Unit) -> Unit) {
 
         is ImportState.Preview -> {
             val plan = s.plan
+            // Only used when the file doesn't name its unit; starts on the unit from Settings.
+            var fileInLbs by remember(plan) { mutableStateOf(app.settings.useLbs) }
             AlertDialog(
                 onDismissRequest = { state = ImportState.Idle },
                 containerColor = Panel,
@@ -144,6 +153,29 @@ fun CsvImporter(trigger: @Composable (launch: () -> Unit) -> Unit) {
                                 "${"%,d".format(Locale.US, plan.setCount)} sets, from ${formatDay(first)} to ${formatDay(last)}.",
                             color = TextHi,
                         )
+                        if (plan.unitUnknown) {
+                            Spacer(Modifier.height(12.dp))
+                            Text("This file doesn't say if its weights are in kg or lb. Which are they?", color = TextHi)
+                            Spacer(Modifier.height(8.dp))
+                            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                                listOf(false, true).forEachIndexed { index, lbs ->
+                                    SegmentedButton(
+                                        selected = fileInLbs == lbs,
+                                        onClick = { fileInLbs = lbs },
+                                        shape = SegmentedButtonDefaults.itemShape(index, 2),
+                                        colors = SegmentedButtonDefaults.colors(
+                                            activeContainerColor = Accent,
+                                            activeContentColor = Ink,
+                                            inactiveContainerColor = Panel2,
+                                            inactiveContentColor = TextHi,
+                                            activeBorderColor = Accent,
+                                            inactiveBorderColor = Line,
+                                        ),
+                                        icon = {},
+                                    ) { Text(unitLabel(lbs)) }
+                                }
+                            }
+                        }
                         if (s.newExercises.isNotEmpty()) {
                             Spacer(Modifier.height(10.dp))
                             val shown = s.newExercises.take(5).joinToString(", ")
@@ -176,7 +208,7 @@ fun CsvImporter(trigger: @Composable (launch: () -> Unit) -> Unit) {
                         state = ImportState.Working("Importing…")
                         scope.launch {
                             state = try {
-                                ImportState.Done(app.writeAndGet { importWorkouts(plan) })
+                                ImportState.Done(app.writeAndGet { importWorkouts(if (fileInLbs) plan.readAsLbs() else plan) })
                             } catch (e: Exception) {
                                 ImportState.Failed("Import failed, nothing was saved.")
                             }

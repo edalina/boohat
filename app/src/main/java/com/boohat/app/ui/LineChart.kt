@@ -20,11 +20,17 @@ import com.boohat.app.ui.theme.Accent
 import com.boohat.app.ui.theme.Line
 import com.boohat.app.ui.theme.TextLo
 
-/** Minimal line chart: one series, evenly spaced points, three labelled grid lines. */
+/**
+ * Minimal line chart: one series, three labelled grid lines. Points are evenly spaced unless
+ * [positions] (ascending, one per value) says where each belongs, e.g. its day.
+ */
 @Composable
 fun LineChart(
     values: List<Double>,
     modifier: Modifier = Modifier,
+    positions: List<Double>? = null,
+    /** The least the vertical axis covers, so tiny changes don't look huge. */
+    minRange: Double = 0.0,
     labelFor: (Double) -> String,
 ) {
     val measurer = rememberTextMeasurer()
@@ -49,13 +55,22 @@ fun LineChart(
             minV -= 1.0
             maxV += 1.0
         }
+        if (maxV - minV < minRange) {
+            val middle = (minV + maxV) / 2
+            minV = middle - minRange / 2
+            maxV = middle + minRange / 2
+        }
         val pad = (maxV - minV) * 0.1
         minV = (minV - pad).coerceAtLeast(0.0)
         maxV += pad
         val range = maxV - minV
 
-        fun xAt(i: Int): Float =
-            leftPad + if (values.size == 1) chartW / 2f else chartW * i / (values.size - 1)
+        val span = positions?.takeIf { it.size == values.size }?.let { it.last() - it.first() } ?: 0.0
+        fun xAt(i: Int): Float = leftPad + when {
+            values.size == 1 -> chartW / 2f
+            positions != null && span > 0 -> (chartW * ((positions[i] - positions.first()) / span)).toFloat()
+            else -> chartW * i / (values.size - 1)
+        }
 
         fun yAt(v: Double): Float =
             topPad + chartH * (1f - ((v - minV) / range).toFloat())

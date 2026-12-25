@@ -17,6 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ShowChart
 import androidx.compose.material.icons.rounded.FitnessCenter
 import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -58,17 +59,23 @@ object Routes {
     const val EXERCISE = "exercise/{id}"
     const val SETTINGS = "settings"
     const val SHARE = "share/{id}"
+    const val FOOD = "food"
+    const val ADD_FOOD = "addFood/{day}"
+    const val GOAL_PLANNER = "goalPlanner"
+    const val TRENDS = "trends"
 
     fun routine(id: Long) = "routine/$id"
     fun workoutDetail(id: Long, finished: Boolean = false) = "workoutDetail/$id?finished=$finished"
     fun share(id: Long) = "share/$id"
     fun exercise(id: Long) = "exercise/$id"
+    fun addFood(day: Long) = "addFood/$day"
 }
 
 private data class Tab(val route: String, val label: String, val icon: ImageVector)
 
-private val tabs = listOf(
+private val allTabs = listOf(
     Tab(Routes.HOME, "Train", Icons.Rounded.FitnessCenter),
+    Tab(Routes.FOOD, "Food", Icons.Rounded.Restaurant),
     Tab(Routes.HISTORY, "History", Icons.Rounded.History),
     Tab(Routes.PROGRESS, "Progress", Icons.AutoMirrored.Rounded.ShowChart),
 )
@@ -79,6 +86,8 @@ fun BooHatRoot() {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
+    // The Food tab is optional (Settings).
+    val tabs = allTabs.filter { it.route != Routes.FOOD || app.settings.foodTab }
     val showBottomBar = tabs.any { it.route == route }
     val active by remember { app.dao.observeActiveWorkout() }.collectAsStateWithLifecycle(null)
 
@@ -182,6 +191,28 @@ fun BooHatRoot() {
                     workoutId = backStackEntry.arguments?.getLong("id") ?: -1L,
                     onBack = { nav.popBackStack() },
                 )
+            }
+            composable(Routes.FOOD) {
+                FoodScreen(
+                    onAdd = { day -> nav.navigate(Routes.addFood(day)) },
+                    onOpenGoal = { nav.navigate(Routes.GOAL_PLANNER) },
+                    onOpenTrends = { nav.navigate(Routes.TRENDS) },
+                )
+            }
+            composable(
+                Routes.ADD_FOOD,
+                arguments = listOf(navArgument("day") { type = NavType.LongType }),
+            ) { backStackEntry ->
+                AddFoodScreen(
+                    day = backStackEntry.arguments?.getLong("day") ?: 0L,
+                    onDone = { nav.popBackStack(Routes.FOOD, inclusive = false) },
+                )
+            }
+            composable(Routes.GOAL_PLANNER) {
+                GoalPlannerScreen(onDone = { nav.popBackStack(Routes.FOOD, inclusive = false) })
+            }
+            composable(Routes.TRENDS) {
+                TrendsScreen(onBack = { nav.popBackStack() })
             }
             composable(Routes.SETTINGS) {
                 SettingsScreen(onBack = { nav.popBackStack() })

@@ -452,6 +452,12 @@ abstract class BooHatDao {
     @Query("SELECT COUNT(*) FROM workouts WHERE endedAt IS NOT NULL AND startedAt >= :since")
     abstract fun observeWorkoutCountSince(since: Long): Flow<Int>
 
+    @Query("SELECT MIN(startedAt) FROM workouts WHERE endedAt IS NOT NULL")
+    abstract suspend fun firstWorkoutAt(): Long?
+
+    @Query("SELECT COUNT(*) FROM workouts WHERE endedAt IS NOT NULL AND startedAt >= :since")
+    abstract suspend fun workoutCountSince(since: Long): Int
+
     /** Working sets of this exercise from finished workouts that started before [before], oldest first. */
     @Query(
         """

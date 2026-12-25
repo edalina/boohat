@@ -2,6 +2,7 @@ package com.boohat.app
 
 import android.content.Context
 import android.os.Build
+import android.os.PowerManager
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -35,6 +36,16 @@ class RestTimer(
         private set
 
     private var job: Job? = null
+
+    /**
+     * Keeps the CPU awake during a rest: the countdown pauses when the phone sleeps, so with the
+     * screen locked it would otherwise ring late. Released when the rest ends or is skipped.
+     */
+    private val wakeLock: PowerManager.WakeLock? by lazy {
+        context.getSystemService(PowerManager::class.java)
+            ?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "boohat:rest")
+            ?.apply { setReferenceCounted(false) }
+    }
 
     /** True when the running rest came from the app default rather than an exercise's own rest. */
     private var usingDefault = true
@@ -79,13 +90,17 @@ class RestTimer(
         job?.cancel()
         job = null
         endAt = null
+        wakeLock?.release()
     }
 
     private fun schedule() {
         job?.cancel()
         val end = endAt ?: return
+        val remaining = (end - System.currentTimeMillis()).coerceAtLeast(0L)
+        // The timeout is a safety net, with time to spare for the chime and vibration.
+        wakeLock?.acquire(remaining + WAKE_MARGIN_MS)
         job = scope.launch {
-            delay(end - System.currentTimeMillis())
+            delay(remaining)
             endAt = null
             if (settings.chimeOnRestEnd) Chime.play(context)
             if (settings.vibrateOnRestEnd) vibrate()
@@ -100,5 +115,10 @@ class RestTimer(
             context.getSystemService(Vibrator::class.java)
         }
         vibrator?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 300, 150, 300), -1))
+    }
+
+    private companion object {
+        /** How long the phone stays awake after a rest ends, so the 1-second chime can finish. */
+        const val WAKE_MARGIN_MS = 3_000L
     }
 }

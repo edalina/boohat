@@ -16,12 +16,18 @@ import com.boohat.app.Settings
         WorkoutEntity::class,
         WorkoutExerciseEntity::class,
         WorkoutSetEntity::class,
+        FoodEntity::class,
+        MealEntity::class,
+        MealItemEntity::class,
+        FoodEntryEntity::class,
+        BodyWeightEntity::class,
     ],
-    version = 6,
+    version = 7,
     exportSchema = true,
 )
 abstract class BooHatDatabase : RoomDatabase() {
     abstract fun dao(): BooHatDao
+    abstract fun foodDao(): FoodDao
 
     companion object {
         /** v0.2: sets can be flagged as warm-ups. Existing sets become working sets. */
@@ -74,6 +80,21 @@ abstract class BooHatDatabase : RoomDatabase() {
             }
         }
 
+        /** Calorie tracker: foods, meals, diary and body weight. Only adds tables; nothing existing changes. */
+        val MIGRATION_6_7 = object : Migration(6, 7) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("CREATE TABLE IF NOT EXISTS `foods` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `serving` TEXT NOT NULL, `calories` REAL NOT NULL, `protein` REAL, `carbs` REAL, `fat` REAL, `createdAt` INTEGER NOT NULL)")
+                db.execSQL("CREATE TABLE IF NOT EXISTS `meals` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `createdAt` INTEGER NOT NULL)")
+                db.execSQL("CREATE TABLE IF NOT EXISTS `meal_items` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `mealId` INTEGER NOT NULL, `foodId` INTEGER NOT NULL, `servings` REAL NOT NULL, `position` INTEGER NOT NULL, FOREIGN KEY(`mealId`) REFERENCES `meals`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`foodId`) REFERENCES `foods`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_meal_items_mealId` ON `meal_items` (`mealId`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_meal_items_foodId` ON `meal_items` (`foodId`)")
+                db.execSQL("CREATE TABLE IF NOT EXISTS `food_entries` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `day` INTEGER NOT NULL, `foodId` INTEGER, `name` TEXT NOT NULL, `serving` TEXT NOT NULL, `servings` REAL NOT NULL, `calories` REAL NOT NULL, `protein` REAL, `carbs` REAL, `fat` REAL, `mealGroup` INTEGER, `mealName` TEXT, `createdAt` INTEGER NOT NULL, FOREIGN KEY(`foodId`) REFERENCES `foods`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_food_entries_day` ON `food_entries` (`day`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_food_entries_foodId` ON `food_entries` (`foodId`)")
+                db.execSQL("CREATE TABLE IF NOT EXISTS `body_weights` (`day` INTEGER NOT NULL, `weightKg` REAL NOT NULL, PRIMARY KEY(`day`))")
+            }
+        }
+
         /** Inserts each built-in exercise unless one with the same name (any case) already exists. */
         fun addMissingDefaults(db: SupportSQLiteDatabase) {
             db.beginTransaction()
@@ -93,7 +114,7 @@ abstract class BooHatDatabase : RoomDatabase() {
 
         fun build(context: Context): BooHatDatabase =
             Room.databaseBuilder(context, BooHatDatabase::class.java, "boohat.db")
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, migration4to5(Settings.savedUseLbs(context)), MIGRATION_5_6)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, migration4to5(Settings.savedUseLbs(context)), MIGRATION_5_6, MIGRATION_6_7)
                 .addCallback(object : RoomDatabase.Callback() {
                     // Runs on every start, after any migration: adds built-in exercises this install doesn't
                     // have yet (new ones from an update), skipping names already there, custom ones included.

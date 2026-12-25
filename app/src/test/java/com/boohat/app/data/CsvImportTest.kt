@@ -86,6 +86,42 @@ class CsvImportTest {
         assertEquals(142.5, sets[1].weightKg!!, 0.001)
     }
 
+    private val unlabelled = """
+        Date,Workout Name,Exercise Name,Weight,Reps
+        2024-02-01 18:00:00,Push,Bench Press (Barbell),135,5
+        2024-02-01 18:00:00,Push,Push-up,,20
+    """.trimIndent()
+
+    @Test
+    fun weightsWithoutAUnitAreFlaggedAndCanBeReadAsPounds() {
+        val asKg = CsvImport.parse(unlabelled, utc)
+        assertTrue(asKg.unitUnknown)
+        assertFalse(asKg.weightsInLbs)
+        assertEquals(135.0, asKg.workouts.single().exercises[0].sets.single().weightKg!!, 0.001)
+
+        val asLbs = asKg.readAsLbs()
+        assertTrue(asLbs.weightsInLbs)
+        assertEquals(61.235, asLbs.workouts.single().exercises[0].sets.single().weightKg!!, 0.001)
+        assertNull(asLbs.workouts.single().exercises[1].sets.single().weightKg)
+        assertEquals("converting twice changes nothing", asLbs, asLbs.readAsLbs())
+    }
+
+    @Test
+    fun labelledOrMissingWeightsDontAskForAUnit() {
+        assertFalse(CsvImport.parse(hevyKg, utc).unitUnknown)
+        val repsOnly = "date,exercise,weight,reps\n2024-01-01,Push-up,,20"
+        assertFalse(CsvImport.parse(repsOnly, utc).unitUnknown)
+    }
+
+    @Test
+    fun weightUnitColumnIsUsed() {
+        val csv = "date,exercise,weight,weight unit,reps\n2024-01-01,Squat,225,lbs,5"
+        val plan = CsvImport.parse(csv, utc)
+        assertFalse(plan.unitUnknown)
+        assertTrue(plan.weightsInLbs)
+        assertEquals(102.06, plan.workouts.single().exercises.single().sets.single().weightKg!!, 0.01)
+    }
+
     @Test
     fun sameExerciseLaterInWorkoutStartsNewBlock() {
         val csv = """

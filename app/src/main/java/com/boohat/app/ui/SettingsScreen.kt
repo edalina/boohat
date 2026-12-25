@@ -143,6 +143,18 @@ fun SettingsScreen(onBack: () -> Unit) {
                 }
             }
 
+            item { SectionLabel("Food", Modifier.padding(top = 8.dp)) }
+            item {
+                SettingsCard {
+                    SwitchRow(
+                        title = "Calorie tracker",
+                        subtitle = "Adds a Food tab for logging calories, macros and body weight. Turning it off hides the tab and keeps what you've logged.",
+                        checked = settings.foodTab,
+                        onChange = settings::updateFoodTab,
+                    )
+                }
+            }
+
             item { SectionLabel("Appearance", Modifier.padding(top = 8.dp)) }
             item {
                 SettingsCard {
@@ -236,6 +248,24 @@ fun SettingsScreen(onBack: () -> Unit) {
                             subtitle = "Saves all finished workouts as a CSV file you choose where to keep. Boohat can import it again.",
                             onClick = launch,
                         )
+                    }
+                    if (settings.foodTab) {
+                        CardDivider()
+                        FoodImporter { launch ->
+                            SettingRow(
+                                title = "Import food diary",
+                                subtitle = "From a file made with Export food diary.",
+                                onClick = launch,
+                            )
+                        }
+                        CardDivider()
+                        FoodExporter { launch ->
+                            SettingRow(
+                                title = "Export food diary",
+                                subtitle = "Saves your foods, meals, logged days and body weights as a CSV file. Your goal isn't included.",
+                                onClick = launch,
+                            )
+                        }
                     }
                 }
             }

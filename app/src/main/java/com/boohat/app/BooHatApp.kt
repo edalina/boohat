@@ -3,6 +3,7 @@ package com.boohat.app
 import android.app.Application
 import com.boohat.app.data.BooHatDao
 import com.boohat.app.data.BooHatDatabase
+import com.boohat.app.data.FoodDao
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -19,6 +20,7 @@ class BooHatApp : Application() {
 
     val database: BooHatDatabase by lazy { BooHatDatabase.build(this) }
     val dao: BooHatDao by lazy { database.dao() }
+    val foodDao: FoodDao by lazy { database.foodDao() }
     val settings: Settings by lazy { Settings(this) }
     val restTimer: RestTimer by lazy { RestTimer(this, appScope, settings) }
 
@@ -32,6 +34,11 @@ class BooHatApp : Application() {
     /** Runs database writes one at a time, in the order they were requested. */
     fun write(block: suspend BooHatDao.() -> Unit): Job = appScope.launch {
         writeLock.withLock { dao.block() }
+    }
+
+    /** [write] for the food diary. */
+    fun writeFood(block: suspend FoodDao.() -> Unit): Job = appScope.launch {
+        writeLock.withLock { foodDao.block() }
     }
 
     /** Like [write], but waits and returns the result. Runs in [appScope], so leaving the screen doesn't cancel it. */
