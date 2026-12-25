@@ -10,7 +10,7 @@ Boohat is an offline Android workout logger (Kotlin, Jetpack Compose and Room), 
    - Builds, APKs and data stay on this PC and the owner's phone. The owner shares APKs themselves.
 2. **The version is pinned at `0.2.0-beta` until the owner is satisfied with all the changes.**
    - Don't change `versionName` at all (no 0.3.0) until the owner says so.
-   - Name the APK files `Boohat-0.2.0-beta.apk`. Never overwrite or delete `Boohat-0.1.0-beta.apk` (build 20): others still use it.
+   - Name the APK files `Boohat-0.2.0-beta-with-calorie-tracker.apk`. Never overwrite or delete `Boohat-0.1.0-beta.apk` (build 20): others still use it.
    - `versionCode` is the only exception. Android needs it to go up by 1 for every APK installed over an earlier one, and users never see it.
 
 ## Building

@@ -56,7 +56,7 @@ app/src/main/java/com/boohat/app/
    Wait for "Gradle sync" to finish. The first sync downloads its tools and takes a few minutes.
 3. In **Build → Select Build Variant**, set `:app` to **release**. It is much smaller and smoother than debug.
 4. Choose **Build → Build App Bundle(s) / APK(s) → Build APK(s)**.
-5. The APK is written to `app/build/outputs/apk/release/app-release.apk`. Rename it to `Boohat-0.2.0-beta.apk` before sharing.
+5. The APK is written to `app/build/outputs/apk/release/app-release.apk`. Rename it to `Boohat-0.2.0-beta-with-calorie-tracker.apk` before sharing.
 
 To try it on your own phone first:
 
