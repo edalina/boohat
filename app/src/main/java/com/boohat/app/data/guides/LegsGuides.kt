@@ -325,4 +325,103 @@ internal val legsGuides: Map<String, ExerciseGuide> = mapOf(
         ),
         breathing = "Out as you open, in as you close.",
     ),
+    "Bodyweight Squat" to guide(
+        setUp = "Stand with your feet about shoulder-width apart and your toes slightly out.",
+        steps = listOf(
+            "Tighten your midsection and reach your arms forward for balance.",
+            "Bend your hips and knees together, and lower under control.",
+            "Go down until your thighs are about level, or as low as is comfortable.",
+            "Push through your whole foot to stand up.",
+        ),
+        mistakes = listOf(
+            "Heels lifting" to "Keep your weight over the middle of your foot.",
+            "Knees falling inward" to "Push them out in line with your toes.",
+        ),
+        breathing = "In on the way down, out as you stand up.",
+    ),
+    "Box Squat (Barbell)" to guide(
+        setUp = "Put a sturdy box behind you in the rack, about knee height, and set the safety bars. Rest the bar on your upper back and stand with your feet a little wider than your shoulders.",
+        steps = listOf(
+            "Breathe in and tighten your midsection.",
+            "Push your hips back and lower until you sit on the box.",
+            "Pause for a moment and stay tight.",
+            "Push through your whole foot to stand up.",
+        ),
+        mistakes = listOf(
+            "Dropping onto the box" to "Lower slowly and touch it gently.",
+            "Relaxing or rocking on the box" to "Keep your midsection tight and your back flat.",
+        ),
+        breathing = "In before you go down, out as you stand up.",
+    ),
+    "Single-Leg Romanian Deadlift (Dumbbell)" to guide(
+        setUp = "Stand on one leg with that knee slightly bent. Hold the dumbbells in front of your thighs.",
+        steps = listOf(
+            "Push your hips back and lean forward, letting your free leg rise behind you.",
+            "Keep your back flat and your hips level.",
+            "Stop when you feel a stretch in the back of your standing leg.",
+            "Squeeze your glutes to stand up. Finish the set, then change legs.",
+        ),
+        mistakes = listOf(
+            "Hips opening to the side" to "Point your back foot's toes at the floor.",
+            "Losing your balance" to "Hold something steady with one hand.",
+        ),
+        breathing = "In as you lean forward, out as you stand up.",
+    ),
+    "Kettlebell Swing" to guide(
+        setUp = "Put the kettlebell a little in front of you. Stand with your feet about shoulder-width apart, push your hips back and take the handle with both hands.",
+        steps = listOf(
+            "Swing the kettlebell back between your legs with a flat back.",
+            "Snap your hips forward to stand up tall.",
+            "Let the kettlebell float to about chest height with your arms relaxed.",
+            "Let it fall, and push your hips back to catch the next rep.",
+        ),
+        mistakes = listOf(
+            "Lifting with your arms" to "Let your hips do the work.",
+            "Squatting instead of hinging" to "Push your hips back and bend your knees only a little.",
+            "Back rounding" to "Use a lighter kettlebell and keep your chest up.",
+        ),
+        breathing = "In as it swings back, a sharp breath out as you stand.",
+    ),
+    "Cable Pull-Through" to guide(
+        setUp = "Set a cable at the lowest setting with a rope. Face away, hold the rope between your legs and step forward until the cable is tight.",
+        steps = listOf(
+            "Push your hips back and let your hands go back between your legs.",
+            "Keep your back flat and your knees slightly bent.",
+            "Squeeze your glutes to stand up tall.",
+            "Push your hips back again slowly.",
+        ),
+        mistakes = listOf(
+            "Pulling with your arms" to "Keep them straight and let your hips move the weight.",
+            "Leaning back at the top" to "Stop when you're standing tall.",
+        ),
+        breathing = "In as you bend, out as you stand up.",
+    ),
+    "Leg Press Calf Raise" to guide(
+        setUp = "Sit in the leg press with the balls of your feet on the bottom edge of the platform. Push it up until your legs are almost straight, and keep the safety stops in place.",
+        steps = listOf(
+            "Let your toes come back towards you until you feel a stretch.",
+            "Push the platform away with the balls of your feet.",
+            "Hold for a second at the top.",
+            "Return slowly.",
+        ),
+        mistakes = listOf(
+            "Feet slipping" to "Wear shoes that grip and keep the balls of your feet well on the platform.",
+            "Locking your knees hard" to "Keep a slight bend.",
+        ),
+        breathing = "Out as you push, in as you return.",
+    ),
+    "Hip Adduction (Machine)" to guide(
+        setUp = "Sit with your back against the pad and the insides of your knees against the leg pads. Start with your legs only as wide as is comfortable.",
+        steps = listOf(
+            "Hold the handles and sit tall.",
+            "Squeeze your knees together.",
+            "Hold for a moment.",
+            "Open slowly.",
+        ),
+        mistakes = listOf(
+            "Starting too wide" to "Set the machine so you feel only a gentle stretch.",
+            "Letting the weights slam" to "Take about two seconds to open.",
+        ),
+        breathing = "Out as you squeeze, in as you open.",
+    ),
 )

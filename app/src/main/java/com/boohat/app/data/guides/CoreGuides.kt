@@ -157,4 +157,18 @@ internal val coreGuides: Map<String, ExerciseGuide> = mapOf(
         ),
         breathing = "Out as you press, in as you bring it back.",
     ),
+    "V-up" to guide(
+        setUp = "Lie on your back with your legs straight and your arms stretched out past your head.",
+        steps = listOf(
+            "Tighten your stomach.",
+            "Lift your legs and upper body together.",
+            "Reach your hands towards your feet.",
+            "Lower both slowly to the floor.",
+        ),
+        mistakes = listOf(
+            "Swinging up" to "Move slowly and stay in control.",
+            "Too hard with straight legs" to "Bend your knees as you come up.",
+        ),
+        breathing = "Out as you fold up, in as you lower.",
+    ),
 )

@@ -319,6 +319,61 @@ internal val frontDrawings: Map<String, () -> ExerciseDrawing> = mapOf(
             },
         )
     },
+    "Lateral Raise (Machine)" to {
+        FrontDrawing(
+            "Lateral Raise (Machine)", Frame(-148f, 96f, 295f, 353f), PULL,
+            "Machine lateral raise from the front: sitting with bent elbows, the upper arms push the pads out and up to shoulder height",
+            from = FrontPose(SEATED, To(14f, 78f, 62f), elbow = Point3(0.2f, 1f, -1f), foot = SEATED_FEET),
+            to = FrontPose(SEATED, To(79f, 6f, 62f), elbow = Point3(1f, 0.1f, -1f), foot = SEATED_FEET),
+            behind = {
+                chair()
+                for ((arm, side) in listOf(j.leftArm to -1f, j.rightArm to 1f)) {
+                    val pivot = arm.top.flat + Offset(0f, -4f)
+                    drawLine(c.frame, Offset(30f * side, 180f), pivot, 9f, StrokeCap.Round)
+                    drawLine(c.steel, pivot, arm.mid.flat, 7f, StrokeCap.Round)
+                }
+            },
+            inFront = {
+                for ((arm, side) in listOf(j.leftArm to -1f, j.rightArm to 1f)) {
+                    val s = arm.top.flat
+                    val e = arm.mid.flat
+                    val along = (e - s) / gap(s, e)
+                    val out = Offset(along.y, -along.x) * (21f * side)
+                    drawLine(c.pad, e + out - along * 34f, e + out + along * 4f, 14f, StrokeCap.Round)
+                }
+            },
+        )
+    },
+    "Rear Delt Fly (Cable)" to {
+        FrontDrawing(
+            "Rear Delt Fly (Cable)", Frame(-268f, -13f, 540f, 462f), PULL,
+            "Cable rear delt fly from behind: holding crossed cables at shoulder height, nearly straight arms open out to the sides",
+            from = FrontPose(STANDING, Arc(88f, 106f), elbow = Point3(1f, 0.3f, 0f), foot = STAND_FEET),
+            to = FrontPose(STANDING, Arc(88f, 8f), elbow = Point3(0f, 0.6f, 1f), foot = STAND_FEET),
+            sight = View.BACK,
+            behind = {
+                ground(250f)
+                sideCable(-230f, 74f, j.rightArm.end.flat)
+                sideCable(230f, 74f, j.leftArm.end.flat)
+            },
+        )
+    },
+    "Hip Adduction (Machine)" to {
+        FrontDrawing(
+            "Hip Adduction (Machine)", Frame(-148f, 96f, 295f, 352f), PULL,
+            "Hip adduction from the front: sitting in the machine, the knees squeeze the pads together, then open slowly",
+            from = FrontPose(SEATED, To(14f, 128f, 10f), elbow = ELBOW_BACK, foot = Point3(104f, 408f, 78f), knee = Point3(0.6f, -0.3f, 1f)),
+            to = FrontPose(SEATED, To(14f, 128f, 10f), elbow = ELBOW_BACK, foot = Point3(48f, 414f, 104f), knee = Point3(0f, -0.3f, 1f)),
+            behind = { chair() },
+            inFront = {
+                for ((leg, side) in listOf(j.leftLeg to -1f, j.rightLeg to 1f)) {
+                    val k = leg.mid.flat + Offset(-20f * side, 6f)
+                    drawLine(c.steel, Offset(12f * side, 400f), k + Offset(0f, 40f), 7f, StrokeCap.Round)
+                    box(k.x - 6, k.y + 10, 12f, 36f, c.pad, 6f)
+                }
+            },
+        )
+    },
 )
 
 private val PRESS_AND_HOLD = RepTiming(1.1f, 0.9f, 1.1f, 0.4f)

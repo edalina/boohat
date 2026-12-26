@@ -196,4 +196,46 @@ internal val shouldersGuides: Map<String, ExerciseGuide> = mapOf(
         ),
         breathing = "Out as you lift, in as you lower.",
     ),
+    "Push Press (Barbell)" to guide(
+        setUp = "Rest the bar on the front of your shoulders with your hands just outside them. Stand with your feet about hip-width apart.",
+        steps = listOf(
+            "Tighten your midsection and keep your chest up.",
+            "Dip a little by bending your knees.",
+            "Straighten your legs fast and press the bar overhead.",
+            "Lower it to your shoulders, bending your knees to soften the catch.",
+        ),
+        mistakes = listOf(
+            "Dipping too low" to "Only bend your knees a little.",
+            "Leaning forward in the dip" to "Keep your chest up and your heels down.",
+        ),
+        breathing = "In before you dip, out as the bar goes overhead.",
+    ),
+    "Lateral Raise (Machine)" to guide(
+        setUp = "Adjust the seat so your shoulders line up with the machine's pivots. Sit tall with the pads against the outsides of your arms.",
+        steps = listOf(
+            "Keep your shoulders down and hold the handles lightly.",
+            "Push your elbows out and up.",
+            "Stop when your upper arms are about level.",
+            "Lower slowly.",
+        ),
+        mistakes = listOf(
+            "Lifting with your hands" to "Push the pads with your elbows instead.",
+            "Shrugging" to "Use less weight and keep your neck long.",
+        ),
+        breathing = "Out as you raise, in as you lower.",
+    ),
+    "Rear Delt Fly (Cable)" to guide(
+        setUp = "Set both pulleys at about shoulder height without handles. Take the left cable in your right hand and the right cable in your left, then step back.",
+        steps = listOf(
+            "Start with your arms crossed in front of you, elbows slightly bent.",
+            "Open your arms out and back.",
+            "Stop when they're in line with your shoulders.",
+            "Return slowly.",
+        ),
+        mistakes = listOf(
+            "Bending your elbows to pull" to "Keep the same slight bend and go lighter.",
+            "Leaning back" to "Stand tall with your midsection tight.",
+        ),
+        breathing = "Out as you open, in as you return.",
+    ),
 )

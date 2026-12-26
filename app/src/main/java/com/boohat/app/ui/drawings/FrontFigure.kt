@@ -265,6 +265,13 @@ internal class FrontDrawing(
         if (!foreFirst) fore()
     }
 
+    private fun innerThigh(hip: Offset, knee: Offset, side: Float) = smooth(
+        floatArrayOf(
+            hip.x - 15 * side, hip.y + 4, hip.x - 3 * side, hip.y + 2, knee.x + 1 * side, knee.y - 6,
+            knee.x - 3 * side, knee.y + 11, knee.x - 14 * side, knee.y + 12, hip.x - 16 * side, hip.y + 21,
+        ),
+    )
+
     private fun DrawScope.leg(c: PreviewColors, leg: FrontLimb, side: Float, colorOf: (Muscle) -> Color?) {
         val hip = leg.top.flat
         val knee = leg.mid.flat
@@ -277,6 +284,8 @@ internal class FrontDrawing(
             } else {
                 drawLine(c.shorts, hip, mix(hip, knee, 0.5f), 44f, StrokeCap.Round)
             }
+            // Over the shorts, so it still shows when the thigh points at the viewer.
+            if (!back) colorOf(Muscle.ADDUCTORS)?.let { muscle(innerThigh(hip, knee, side), it, c) }
         }
         val shin = {
             part(knee, ankle, FrontParts.SHIN, side, 25f, c.skin, null)

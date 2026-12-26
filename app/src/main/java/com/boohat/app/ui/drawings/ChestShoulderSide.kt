@@ -1,6 +1,7 @@
 package com.boohat.app.ui.drawings
 
 import androidx.compose.ui.geometry.Offset
+import com.boohat.app.data.RepTiming
 import com.boohat.app.ui.drawings.Arm.At
 import com.boohat.app.ui.drawings.Arm.From
 import com.boohat.app.ui.drawings.Arm.On
@@ -42,6 +43,19 @@ private fun inclinePress(
         bodyPad(-40f, 118f)
     },
     inFront = inFront,
+)
+
+/** A push-up on the toes. The body stays straight, so its [up] and [low] angles place the shoulders. */
+internal fun pushUp(
+    name: String, frame: Frame, description: String, foot: Offset, handX: Float, up: Float, low: Float, flare: Float,
+    behind: SideScene.() -> Unit,
+) = SideDrawing(
+    name, frame, LOWER, description,
+    from = standing(up, -up, -up, At(handX, 432f), foot = foot, toe = -68f, tilt = -10f),
+    to = standing(low, -low, -low, At(handX, 432f), foot = foot, toe = -76f, tilt = -10f, flare = flare),
+    flatHands = true,
+    clearArm = true,
+    behind = behind,
 )
 
 internal val chestSideDrawings: Map<String, () -> ExerciseDrawing> = mapOf(
@@ -150,6 +164,24 @@ internal val chestSideDrawings: Map<String, () -> ExerciseDrawing> = mapOf(
             inFront = { dumbbellEnd() },
         )
     },
+    "Decline Push-up" to {
+        pushUp(
+            "Decline Push-up", Frame(40f, 250f, 507f, 198f),
+            "Decline push-up from the side: with the feet on a bench, the straight body lowers until the chest is near the floor, then pushes back up",
+            foot = Offset(470f, 302f), handX = 150f, up = 87.8f, low = 102.5f, flare = 0.28f,
+        ) { floor(60f, 540f); bench(420f, 530f, 352f) }
+    },
+    "Pullover (Dumbbell)" to {
+        SideDrawing(
+            "Pullover (Dumbbell)", Frame(95f, 94f, 483f, 354f), LOWER,
+            "Dumbbell pullover from the side: lying on a bench, nearly straight arms lower one dumbbell behind the head, then pull it back over the chest",
+            from = Pose(-90f, LYING, BENCH_FOOT, arm = Arm.Swing(174f, 188f)),
+            to = Pose(-90f, LYING, BENCH_FOOT, arm = Arm.Swing(254f, 268f)),
+            clearArm = true,
+            behind = { floor(110f, 560f); bench(228f, 440f, 331f) },
+            inFront = { dumbbell(j.hand + dir(j.arm.turn) * 18f, j.arm.turn + 90f) },
+        )
+    },
 )
 
 private val SEAT_HIP = Offset(330f, 316f)
@@ -216,6 +248,16 @@ internal val shoulderSideDrawings: Map<String, () -> ExerciseDrawing> = mapOf(
             to = Pose(147f, Offset(296f, 230f), Foot(407f, 402f), arm = At(184f, 432f), flare = 0.15f, toe = -38f, tilt = -14f),
             flatHands = true,
             behind = { floor(90f, 460f) },
+        )
+    },
+    "Push Press (Barbell)" to {
+        SideDrawing(
+            "Push Press (Barbell)", Frame(87f, -120f, 454f, 568f), RepTiming(0.8f, 0.4f, 1.6f, 0.5f),
+            "Push press from the side: from a small knee bend, the legs straighten fast and the bar is pressed overhead",
+            from = standing(-3f, 28f, -20f, From(-34f, -10f), flare = 0.1f),
+            to = standing(0f, 0f, 0f, From(0f, -144f)),
+            behind = { floor(200f, 430f); farPlate(radius = 44f) },
+            inFront = { plate(radius = 44f) },
         )
     },
 )

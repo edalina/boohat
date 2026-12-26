@@ -116,3 +116,22 @@ internal fun SideScene.cableMachine(at: Offset, to: Offset, toAtStart: Offset, x
     pulley(at)
     cable(at, to)
 }
+
+/** A cable machine behind the figure, with its stack to the right of the pulley [at]. */
+internal fun SideScene.rearCableMachine(at: Offset, to: Offset, toAtStart: Offset) {
+    val x = at.x + 14
+    stack(x, 6f + kotlin.math.abs(gap(at, to) - gap(at, toAtStart)))
+    rod(Offset(x + 4, at.y), at, 6f, c.steel)
+    pulley(at)
+    cable(at, to)
+}
+
+/** A kettlebell hanging from the hand, in line with the arm. */
+internal fun SideScene.kettlebell(at: Offset = j.hand, turn: Float = j.arm.turn) = kettlebellShape(at, turn, c)
+
+private fun DrawScope.kettlebellShape(at: Offset, turn: Float, colors: PreviewColors) = placed(at, turn) {
+    drawLine(colors.bar, Offset(-9f, 0f), Offset(9f, 0f), 7f, StrokeCap.Round)
+    for (side in floatArrayOf(-1f, 1f)) drawLine(colors.bar, Offset(9f * side, 0f), Offset(13f * side, 18f), 6f, StrokeCap.Round)
+    drawCircle(colors.plateMoving, 21f, Offset(0f, 33f))
+    drawCircle(colors.plateEdge, 21f, Offset(0f, 33f), style = Stroke(2f))
+}

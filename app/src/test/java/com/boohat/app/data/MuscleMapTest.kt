@@ -49,6 +49,37 @@ class MuscleMapTest {
     }
 
     @Test
+    fun newerExercisesWorkTheRightMuscles() {
+        val expected = mapOf(
+            "Decline Push-up" to listOf(Muscle.CHEST),
+            "Pullover (Dumbbell)" to listOf(Muscle.CHEST, Muscle.LATS),
+            "Close-Grip Lat Pulldown" to listOf(Muscle.LATS),
+            "Trap Bar Deadlift" to listOf(Muscle.QUADS, Muscle.GLUTES),
+            "Good Morning (Barbell)" to listOf(Muscle.HAMSTRINGS, Muscle.GLUTES),
+            "Push Press (Barbell)" to listOf(Muscle.FRONT_DELTS),
+            "Lateral Raise (Machine)" to listOf(Muscle.SIDE_DELTS),
+            "Rear Delt Fly (Cable)" to listOf(Muscle.REAR_DELTS),
+            "Diamond Push-up" to listOf(Muscle.TRICEPS),
+            "Overhead Tricep Extension (Cable)" to listOf(Muscle.TRICEPS),
+            "Preacher Curl (Machine)" to listOf(Muscle.BICEPS),
+            "Spider Curl" to listOf(Muscle.BICEPS),
+            "Bodyweight Squat" to listOf(Muscle.QUADS, Muscle.GLUTES),
+            "Box Squat (Barbell)" to listOf(Muscle.QUADS, Muscle.GLUTES),
+            "Single-Leg Romanian Deadlift (Dumbbell)" to listOf(Muscle.HAMSTRINGS, Muscle.GLUTES),
+            "Kettlebell Swing" to listOf(Muscle.HAMSTRINGS, Muscle.GLUTES),
+            "Cable Pull-Through" to listOf(Muscle.HAMSTRINGS, Muscle.GLUTES),
+            "Leg Press Calf Raise" to listOf(Muscle.CALVES),
+            "Hip Adduction (Machine)" to listOf(Muscle.ADDUCTORS),
+            "V-up" to listOf(Muscle.ABS),
+        )
+        // No muscle group, so a name the rules don't know can't pass by falling back to its group.
+        assertEquals(expected, expected.keys.associateWith { MuscleMap.targetsOf(ExerciseEntity(name = it, muscleGroup = "")).main })
+        expected.keys.forEach { ex(it) }
+        assertEquals(listOf(Muscle.GLUTES), MuscleMap.targetsOf(ex("Hip Abduction (Machine)")).main)
+        assertEquals(emptyList<String>(), DefaultExercises.repsOnly.filter { name -> library.none { it.name == name } })
+    }
+
+    @Test
     fun unknownNamesFallBackToTheMuscleGroup() {
         val custom = ExerciseEntity(name = "Mystery machine", muscleGroup = "Back")
         assertEquals(mapOf(Muscle.LATS to 2.0, Muscle.UPPER_BACK to 2.0), MuscleMap.points(listOf(custom to 2)))

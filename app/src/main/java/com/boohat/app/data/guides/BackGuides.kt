@@ -243,4 +243,47 @@ internal val backGuides: Map<String, ExerciseGuide> = mapOf(
         ),
         breathing = "In on the way down, out as you come up.",
     ),
+    "Close-Grip Lat Pulldown" to guide(
+        setUp = "Attach a V-shaped handle and adjust the pad so it holds your thighs down. Hold the handle with your palms facing each other, then sit with your feet flat.",
+        steps = listOf(
+            "Start with your arms straight and your chest up. Lean back slightly.",
+            "Pull your shoulders down, then drive your elbows towards your sides.",
+            "Bring the handle to your upper chest and pause for a moment.",
+            "Let it rise slowly until your arms are straight.",
+        ),
+        mistakes = listOf(
+            "Swinging back to move the weight" to "Use less weight and keep your body still.",
+            "Shoulders shrugging up" to "Pull them down before each rep.",
+        ),
+        breathing = "Out as you pull down, in as the handle rises.",
+    ),
+    "Trap Bar Deadlift" to guide(
+        setUp = "Stand in the middle of the bar with your feet about hip-width apart. Bend your hips and knees, and take the handles at your sides.",
+        steps = listOf(
+            "Lift your chest, flatten your back and tighten your midsection.",
+            "Push the floor away and stand up tall.",
+            "Squeeze your glutes at the top.",
+            "Bend your hips and knees to lower it the same way.",
+        ),
+        mistakes = listOf(
+            "Back rounding" to "Use less weight, and set your back before you lift.",
+            "Bar tipping forwards or backwards" to "Hold the middle of the handles.",
+        ),
+        breathing = "Big breath in before you lift, out once you're standing.",
+    ),
+    "Good Morning (Barbell)" to guide(
+        setUp = "Set the rack's safety bars just below your lowest position. Rest a light bar on your upper back and stand with your feet about hip-width apart, knees slightly bent.",
+        steps = listOf(
+            "Tighten your midsection.",
+            "Push your hips straight back and lean forward with a flat back.",
+            "Stop when you feel a stretch in the backs of your legs.",
+            "Squeeze your glutes and stand up.",
+        ),
+        mistakes = listOf(
+            "Back rounding" to "Don't lean as far, and use less weight.",
+            "Turning it into a squat" to "Move your hips back, not down.",
+            "Starting too heavy" to "Practise with an empty bar first.",
+        ),
+        breathing = "In on the way down, out as you stand up.",
+    ),
 )

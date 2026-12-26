@@ -200,5 +200,62 @@ internal val armSideDrawings: Map<String, () -> ExerciseDrawing> = mapOf(
             behind = { floor(90f, 500f); bench(352f, 480f, 340f) },
         )
     },
+    "Diamond Push-up" to {
+        pushUp(
+            "Diamond Push-up", Frame(41f, 237f, 506f, 213f),
+            "Diamond push-up from the side: with the hands together under the chest and the elbows close, the straight body lowers, then pushes back up",
+            foot = Offset(470f, 393f), handX = 162f, up = 72.2f, low = 86.2f, flare = 0.05f,
+        ) { floor(60f, 540f) }
+    },
+    "Overhead Tricep Extension (Cable)" to {
+        SideDrawing(
+            "Overhead Tricep Extension (Cable)", Frame(182f, -62f, 415f, 511f), PULL,
+            "Cable overhead tricep extension from the side: facing away from the machine, the elbows straighten to pull the rope from behind the head",
+            from = Pose(14f, Offset(318f, 218f), Foot(262f, 421f), arm = Arm.Swing(152f, 286f), farLeg = Foot(376f, 396f), farToe = -52f),
+            to = Pose(14f, Offset(318f, 218f), Foot(262f, 421f), arm = Arm.Swing(152f, 156f), farLeg = Foot(376f, 396f), farToe = -52f),
+            behind = { floor(190f, 590f); rearCableMachine(Offset(476f, 60f), j.hand, start.hand) },
+            inFront = { grip(radius = 7f) },
+        )
+    },
+    "Preacher Curl (Machine)" to {
+        SideDrawing(
+            "Preacher Curl (Machine)", Frame(42f, 105f, 395f, 343f), PULL,
+            "Machine preacher curl from the side: with the upper arms on a sloped pad, the handles are curled up, then lowered slowly",
+            from = Pose(14f, HIP_ON_SEAT, FEET, arm = Arm.Swing(55f, 64f)),
+            to = Pose(14f, HIP_ON_SEAT, FEET, arm = Arm.Swing(55f, 164f)),
+            behind = {
+                floor(50f, 430f)
+                stack(66f, 6f + 60f * p, top = 150f)
+                seat(290f, 372f, 345f)
+                frame(262f, 262f, 262f, 436f)
+                frame(136f, 300f, 262f, 300f)
+                val below = Offset(13f, 19f)
+                rod(start.arm.top + below + dir(55f) * 10f, start.arm.mid + below + dir(55f) * 20f, 14f, c.pad)
+            },
+            inFront = {
+                val side = dir(j.arm.turn - 90f) * 17f
+                rod(j.arm.mid + side, j.hand + side, 7f, c.steel)
+                rod(j.hand + side, j.hand, 7f, c.steel)
+                pulley(j.arm.mid + side)
+                grip(radius = 7f)
+            },
+        )
+    },
+    "Spider Curl" to {
+        SideDrawing(
+            "Spider Curl", Frame(142f, 111f, 335f, 337f), PULL,
+            "Spider curl from the side: lying chest down on a sloped bench with the arms hanging, the dumbbells are curled up, then lowered slowly",
+            from = Pose(52f, Offset(356f, 262f), Foot(410f, 421f), arm = Arm.Swing(0f, 6f)),
+            to = Pose(52f, Offset(356f, 262f), Foot(410f, 421f), arm = Arm.Swing(0f, 140f)),
+            behind = {
+                floor(150f, 470f)
+                dumbbellEnd(j.farHand + Offset(-6f, -3f), far = true)
+                frame(322f, 310f, 322f, 436f)
+                frame(276f, 436f, 368f, 436f)
+                bodyPad(6f, 116f, chest = true)
+            },
+            inFront = { dumbbellEnd() },
+        )
+    },
 )
 

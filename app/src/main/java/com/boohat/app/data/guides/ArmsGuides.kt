@@ -242,4 +242,61 @@ internal val armsGuides: Map<String, ExerciseGuide> = mapOf(
         ),
         breathing = "In on the way down, out as you push up.",
     ),
+    "Diamond Push-up" to guide(
+        setUp = "Start in a push-up position. Bring your hands together under your chest so your thumbs and first fingers make a diamond.",
+        steps = listOf(
+            "Tighten your midsection and glutes.",
+            "Lower your chest towards your hands, with your elbows close to your sides.",
+            "Stop just above your hands.",
+            "Push up until your arms are straight.",
+        ),
+        mistakes = listOf(
+            "Elbows flaring out" to "Point them back towards your feet.",
+            "Sore wrists" to "Move your hands a little farther apart.",
+            "Too hard to keep good form" to "Drop to your knees or put your hands on a bench.",
+        ),
+        breathing = "In on the way down, out as you push up.",
+    ),
+    "Overhead Tricep Extension (Cable)" to guide(
+        setUp = "Attach a rope to a cable. Face away from the machine, hold the rope behind your head and step forward into a split stance, leaning slightly forward.",
+        steps = listOf(
+            "Tighten your midsection and point your elbows forward.",
+            "Straighten your arms without moving your upper arms.",
+            "Squeeze for a moment.",
+            "Bend your elbows slowly until you feel a stretch.",
+        ),
+        mistakes = listOf(
+            "Lower back arching" to "Keep your ribs down and use less weight.",
+            "Upper arms swinging" to "Keep them still and move only your forearms.",
+        ),
+        breathing = "Out as you straighten your arms, in as you bend them.",
+    ),
+    "Preacher Curl (Machine)" to guide(
+        setUp = "Adjust the seat so your upper arms rest flat on the pad and your elbows line up with the machine's pivot. Take the handles with your palms up.",
+        steps = listOf(
+            "Start with your arms almost straight.",
+            "Curl the handles towards your shoulders.",
+            "Squeeze for a moment.",
+            "Lower slowly.",
+        ),
+        mistakes = listOf(
+            "Elbows lifting off the pad" to "Use less weight and press them down.",
+            "Letting the weight drop" to "Take about two seconds to lower.",
+        ),
+        breathing = "Out as you curl, in as you lower.",
+    ),
+    "Spider Curl" to guide(
+        setUp = "Set a bench to about 45 degrees and lie with your chest on it. Let your arms hang straight down with a dumbbell in each hand, palms facing forward.",
+        steps = listOf(
+            "Keep your chest on the bench and your upper arms still.",
+            "Curl the dumbbells up.",
+            "Squeeze for a moment at the top.",
+            "Lower slowly until your arms are straight.",
+        ),
+        mistakes = listOf(
+            "Upper arms swinging" to "Keep them pointing at the floor.",
+            "Going too heavy" to "Use less than you would standing up.",
+        ),
+        breathing = "Out as you curl, in as you lower.",
+    ),
 )

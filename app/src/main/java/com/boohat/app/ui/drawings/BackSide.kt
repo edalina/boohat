@@ -234,4 +234,43 @@ internal val backSideDrawings: Map<String, () -> ExerciseDrawing> = mapOf(
             inFront = { drawCircle(c.pad, 12f, j.foot + Offset(4f, -21f)); drawCircle(c.steel, 4f, j.foot + Offset(4f, -21f)) },
         )
     },
+    "Close-Grip Lat Pulldown" to {
+        SideDrawing(
+            "Close-Grip Lat Pulldown", Frame(42f, -13f, 395f, 461f), PULL,
+            "Close-grip lat pulldown from the side: sitting with the thighs held down, the handle is pulled from overhead to the upper chest, then rises slowly",
+            from = Pose(-12f, HIP_ON_SEAT, FEET, arm = From(-46f, -134f), tilt = -8f),
+            to = Pose(-12f, HIP_ON_SEAT, FEET, arm = On(20f, 50f), tilt = -8f),
+            clearArm = true,
+            behind = {
+                floor(50f, 430f)
+                val lift = Offset(0f, 26f)
+                cableMachine(Offset(312f, 6f), j.hand - lift, start.hand - lift, x = 66f)
+                rod(j.hand - lift, j.hand, 7f, c.bar)
+                seat(290f, 372f, 345f)
+                frame(132f, 283f, 262f, 283f, 7f)
+            },
+            inFront = { drawCircle(c.pad, 13f, Offset(262f, 283f)); drawCircle(c.steel, 4f, Offset(262f, 283f)); grip(radius = 7f) },
+        )
+    },
+    "Trap Bar Deadlift" to {
+        SideDrawing(
+            "Trap Bar Deadlift", Frame(137f, -8f, 365f, 456f), PULL,
+            "Trap bar deadlift from the side: standing inside the bar with the hands at the sides, the legs push until the body stands tall",
+            from = standing(56f, 90f, -20f, At(300f, 386f)),
+            to = standing(0f, 0f, 0f, At(306f, 224f)),
+            behind = { floor(170f, 470f); farPlate(radius = 55f) },
+            inFront = { rod(j.hand - Offset(38f, 0f), j.hand + Offset(38f, 0f), 6f, c.bar); plate(radius = 55f) },
+        )
+    },
+    "Good Morning (Barbell)" to {
+        SideDrawing(
+            "Good Morning (Barbell)", Frame(121f, -8f, 365f, 456f), LOWER,
+            "Good morning from the side: with a bar on the upper back, the hips push back and the flat back leans forward, then the body stands up",
+            from = standing(2f, 2f, 0f, On(-3f, -28f), flare = 0.25f),
+            to = standing(72f, 22f, -5f, On(-3f, -28f), flare = 0.25f),
+            bend = -1f,
+            behind = { floor(150f, 460f); farPlate(j.onBody(-3f, -28f), 40f) },
+            inFront = { plate(j.onBody(-3f, -28f), 40f) },
+        )
+    },
 )

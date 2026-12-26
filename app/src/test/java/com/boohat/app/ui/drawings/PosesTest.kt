@@ -42,6 +42,8 @@ class PosesTest {
             "Hanging Leg Raise", "Hanging Knee Raise", "Straight-Arm Pulldown (Cable)", "Front Raise (Dumbbell)",
             "Chest Fly (Dumbbell)", "Incline Chest Fly (Dumbbell)", "Cable Crossover", "Cable Fly", "Rear Delt Fly", "Reverse Pec Deck",
             "Lateral Raise (Dumbbell)", "Lateral Raise (Cable)", "Shrug (Dumbbell)", "Shrug (Barbell)", "Sumo Deadlift (Barbell)",
+            "Trap Bar Deadlift", "Pullover (Dumbbell)", "Rear Delt Fly (Cable)", "Single-Leg Romanian Deadlift (Dumbbell)",
+            "Kettlebell Swing", "Cable Pull-Through", "Bodyweight Squat", "V-up",
         )
         val bent = straight.mapNotNull { name ->
             val drawing = posed.getValue(name)()

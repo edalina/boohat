@@ -31,6 +31,16 @@ private fun dumbbellLunge(
     inFront = { front(); dumbbell() },
 )
 
+private fun SideScene.legPressSeat() {
+    floor(90f, 490f)
+    rod(Offset(116f, 172f), Offset(330f, 386f), 9f, c.frame)
+    frame(116f, 172f, 116f, 436f)
+    frame(330f, 386f, 330f, 436f)
+    frame(440f, 330f, 440f, 436f)
+    bodyPad(-46f, 126f)
+    rod(j.onBody(118f, -37f), Offset(372f, 398f), 13f, c.pad)
+}
+
 internal val legSideDrawings: Map<String, () -> ExerciseDrawing> = mapOf(
     "Front Squat (Barbell)" to {
         SideDrawing(
@@ -61,13 +71,7 @@ internal val legSideDrawings: Map<String, () -> ExerciseDrawing> = mapOf(
             from = Pose(-50f, Offset(340f, 360f), Foot(192f, 213f), arm = At(366f, 372f), toe = 135f, tilt = -12f),
             to = Pose(-50f, Offset(340f, 360f), Foot(256f, 277f), arm = At(366f, 372f), toe = 135f, tilt = -12f),
             behind = {
-                floor(90f, 490f)
-                rod(Offset(116f, 172f), Offset(330f, 386f), 9f, c.frame)
-                frame(116f, 172f, 116f, 436f)
-                frame(330f, 386f, 330f, 436f)
-                frame(440f, 330f, 440f, 436f)
-                bodyPad(-46f, 126f)
-                rod(j.onBody(118f, -37f), Offset(372f, 398f), 13f, c.pad)
+                legPressSeat()
                 val o = j.foot + Offset(-19f, -19f)
                 drawCircle(c.farPlate, 44f, o + Offset(-24f, -20f))
                 drawCircle(c.farPlateEdge, 44f, o + Offset(-24f, -20f), style = androidx.compose.ui.graphics.drawscope.Stroke(3f))
@@ -298,6 +302,83 @@ internal val legSideDrawings: Map<String, () -> ExerciseDrawing> = mapOf(
             inFront = { rod(j.foot + dir(j.leg.turn + 90f) * 9f, j.foot + dir(j.leg.turn - 90f) * 9f, 8f, c.pad) },
         )
     },
+    "Bodyweight Squat" to {
+        SideDrawing(
+            "Bodyweight Squat", Frame(123f, -5f, 362f, 453f), LOWER,
+            "Bodyweight squat from the side: the arms reach forward as the hips drop, then the body stands up",
+            from = standing(0f, -2f, -2f, Arm.Swing(6f, 12f)),
+            to = standing(0f, 90f, -34f, Arm.Swing(86f, 92f)),
+            balance = Offset(10f, 18f), balanceX = 304f,
+            behind = { floor(150f, 460f) },
+        )
+    },
+    "Box Squat (Barbell)" to {
+        SideDrawing(
+            "Box Squat (Barbell)", Frame(147f, -7f, 364f, 455f), RepTiming(1.6f, 0.7f, 1.1f, 0.45f),
+            "Box squat from the side: with a bar on the upper back, the hips move back until they rest on a box, pause, then the body stands up",
+            from = standing(0f, -2f, -2f, On(-3f, -28f), flare = 0.25f),
+            to = standing(0f, 86f, -14f, On(-3f, -28f), flare = 0.25f),
+            bend = -1f,
+            balance = Offset(-3f, -28f), balanceX = 312f,
+            behind = {
+                floor(170f, 490f)
+                farPlate(j.onBody(-3f, -28f), 50f)
+                box(374f, 342f, 92f, 100f, c.frame, 4f)
+                box(374f, 342f, 92f, 11f, c.pad, 4f)
+            },
+            inFront = { plate(j.onBody(-3f, -28f), 50f) },
+        )
+    },
+    "Single-Leg Romanian Deadlift (Dumbbell)" to {
+        SideDrawing(
+            "Single-Leg Romanian Deadlift (Dumbbell)", Frame(128f, -7f, 439f, 455f), LOWER,
+            "Single-leg Romanian deadlift from the side: standing on one leg, the body leans forward as the other leg rises behind, then stands up",
+            from = standing(2f, 6f, -6f, Arm.Swing(8f, 14f), farLeg = Leg.Swing(2f, -4f)),
+            to = standing(78f, 22f, -8f, Arm.Swing(0f, 4f), farLeg = Leg.Swing(-78f, -82f)),
+            behind = { floor(150f, 560f); dumbbellEnd(j.farHand + Offset(-6f, -3f), far = true) },
+            inFront = { dumbbellEnd() },
+        )
+    },
+    "Kettlebell Swing" to {
+        SideDrawing(
+            "Kettlebell Swing", Frame(102f, -8f, 365f, 456f), RepTiming(0.8f, 0.12f, 0.85f, 0.12f),
+            "Kettlebell swing from the side: from a hip bend with the kettlebell between the legs, the hips snap forward and it floats to chest height",
+            from = standing(62f, 38f, -12f, Arm.Swing(-38f, -34f)),
+            to = standing(0f, 0f, 0f, Arm.Swing(82f, 86f)),
+            // Behind the near leg while it's between the legs.
+            behind = { floor(110f, 460f); if (p < 0.3f) kettlebell() },
+            inFront = { if (p >= 0.3f) kettlebell() },
+        )
+    },
+    "Cable Pull-Through" to {
+        SideDrawing(
+            "Cable Pull-Through", Frame(157f, -8f, 450f, 456f), PULL,
+            "Cable pull-through from the side: facing away from a low cable, the hips push forward to stand up with the rope between the legs",
+            from = standing(66f, 34f, -10f, Arm.Swing(-36f, -32f)),
+            to = standing(0f, 0f, 0f, Arm.Swing(4f, 8f)),
+            behind = { floor(170f, 600f); rearCableMachine(Offset(486f, 414f), j.hand, start.hand) },
+            inFront = { grip(radius = 7f) },
+        )
+    },
+    "Leg Press Calf Raise" to {
+        SideDrawing(
+            "Leg Press Calf Raise", Frame(82f, 92f, 430f, 356f), PULL,
+            "Leg press calf raise from the side: with nearly straight legs, only the ankles move to push the platform away",
+            from = Pose(-50f, Offset(340f, 360f), Foot(194f, 215f), arm = At(366f, 372f), toe = 152f, tilt = -12f),
+            to = Pose(-50f, Offset(340f, 360f), Foot(194f, 215f), arm = At(366f, 372f), toe = 106f, tilt = -12f),
+            behind = {
+                legPressSeat()
+                // The platform slides on its rails, staying under the balls of the feet.
+                val toes = dir(j.leg.turn + 90f) * 30f + dir(j.leg.turn) * 22f
+                val away = dir(135f)
+                val o = j.foot + away * (toes.x * away.x + toes.y * away.y)
+                val up = dir(225f)
+                drawCircle(c.farPlate, 44f, o + up * 34f + away * 30f)
+                drawCircle(c.farPlateEdge, 44f, o + up * 34f + away * 30f, style = androidx.compose.ui.graphics.drawscope.Stroke(3f))
+                rod(o + up * 12f, o + up * 100f, 8f, c.steel)
+            },
+        )
+    },
 )
 
 private val LYING = Offset(270f, 412f)
@@ -392,6 +473,15 @@ internal val coreSideDrawings: Map<String, () -> ExerciseDrawing> = mapOf(
             from = Pose(-90f, Offset(300f, 412f), Leg.Swing(158f, 74f), arm = On(-40f, 4f), farLeg = Leg.Swing(106f, 98f), flare = 0.6f, curl = 38f),
             to = Pose(-90f, Offset(300f, 412f), Leg.Swing(106f, 98f), arm = On(-40f, 4f), farLeg = Leg.Swing(158f, 74f), flare = 0.6f, curl = 46f),
             behind = { floor(60f, 540f) },
+        )
+    },
+    "V-up" to {
+        SideDrawing(
+            "V-up", Frame(44f, 188f, 563f, 264f), PULL,
+            "V-up from the side: lying flat with the arms past the head, the legs and upper body lift together until the hands reach towards the feet",
+            from = Pose(-90f, Offset(300f, 412f), Leg.Swing(92f, 90f), arm = Arm.Swing(266f, 270f)),
+            to = Pose(-46f, Offset(300f, 412f), Leg.Swing(134f, 134f), arm = Arm.Swing(104f, 102f), curl = 16f),
+            behind = { floor(60f, 600f) },
         )
     },
 )

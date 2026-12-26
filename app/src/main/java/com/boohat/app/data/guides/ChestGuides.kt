@@ -214,4 +214,32 @@ internal val chestGuides: Map<String, ExerciseGuide> = mapOf(
         ),
         breathing = "Out as you close, in as you open.",
     ),
+    "Decline Push-up" to guide(
+        setUp = "Put your feet on a bench or box and your hands on the floor, a little wider than your shoulders. Keep your body straight from head to heels.",
+        steps = listOf(
+            "Tighten your midsection and glutes.",
+            "Bend your elbows and lower your chest towards the floor.",
+            "Stop just above the floor, or as low as you can with a straight body.",
+            "Push the floor away until your arms are straight.",
+        ),
+        mistakes = listOf(
+            "Hips sagging" to "Squeeze your glutes and keep your body in one line.",
+            "Too hard to control" to "Use a lower step, or do normal push-ups.",
+        ),
+        breathing = "In on the way down, out as you push up.",
+    ),
+    "Pullover (Dumbbell)" to guide(
+        setUp = "Lie on a flat bench with your head near the end. Hold one dumbbell with both hands under its top weight, over your chest with your arms nearly straight.",
+        steps = listOf(
+            "Tighten your midsection and keep your ribs down.",
+            "Lower the dumbbell back behind your head in an arc.",
+            "Stop when you feel a stretch, with your arms about level with your body.",
+            "Pull it back over your chest along the same arc.",
+        ),
+        mistakes = listOf(
+            "Bending your elbows more and more" to "Keep the same slight bend from start to finish.",
+            "Lower back arching" to "Don't reach as far back, and use less weight.",
+        ),
+        breathing = "In as you lower, out as you pull it back over.",
+    ),
 )
