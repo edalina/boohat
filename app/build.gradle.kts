@@ -16,7 +16,7 @@ android {
         applicationId = "com.boohat.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 21
+        versionCode = 23
         versionName = "0.2.0-beta"
     }
 

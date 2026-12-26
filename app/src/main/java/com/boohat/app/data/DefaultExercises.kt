@@ -6,6 +6,7 @@ object DefaultExercises {
     val repsOnly: Set<String> = setOf(
         "Push-up", "Crunch", "Inverted Row", "Pike Push-up", "Tricep Dip (Bench)", "Nordic Curl",
         "Hanging Knee Raise", "Lying Leg Raise", "Decline Sit-up", "Bicycle Crunch",
+        "Decline Push-up", "Diamond Push-up", "Bodyweight Squat", "V-up",
     )
 
 
@@ -28,6 +29,8 @@ object DefaultExercises {
         "Incline Chest Fly (Dumbbell)" to "Chest",
         "Cable Fly" to "Chest",
         "Pec Deck (Machine)" to "Chest",
+        "Decline Push-up" to "Chest",
+        "Pullover (Dumbbell)" to "Chest",
         // Back
         "Deadlift (Barbell)" to "Back",
         "Pull-up" to "Back",
@@ -46,6 +49,9 @@ object DefaultExercises {
         "Straight-Arm Pulldown (Cable)" to "Back",
         "Rack Pull (Barbell)" to "Back",
         "Back Extension" to "Back",
+        "Close-Grip Lat Pulldown" to "Back",
+        "Trap Bar Deadlift" to "Back",
+        "Good Morning (Barbell)" to "Back",
         // Shoulders
         "Overhead Press (Barbell)" to "Shoulders",
         "Shoulder Press (Dumbbell)" to "Shoulders",
@@ -61,6 +67,9 @@ object DefaultExercises {
         "Upright Row (Barbell)" to "Shoulders",
         "Reverse Pec Deck" to "Shoulders",
         "Shrug (Barbell)" to "Shoulders",
+        "Push Press (Barbell)" to "Shoulders",
+        "Lateral Raise (Machine)" to "Shoulders",
+        "Rear Delt Fly (Cable)" to "Shoulders",
         // Arms
         "Bicep Curl (Barbell)" to "Arms",
         "Bicep Curl (Dumbbell)" to "Arms",
@@ -79,6 +88,10 @@ object DefaultExercises {
         "Rope Pushdown (Cable)" to "Arms",
         "Tricep Kickback (Dumbbell)" to "Arms",
         "Tricep Dip (Bench)" to "Arms",
+        "Diamond Push-up" to "Arms",
+        "Overhead Tricep Extension (Cable)" to "Arms",
+        "Preacher Curl (Machine)" to "Arms",
+        "Spider Curl" to "Arms",
         // Legs
         "Back Squat (Barbell)" to "Legs",
         "Front Squat (Barbell)" to "Legs",
@@ -103,6 +116,13 @@ object DefaultExercises {
         "Glute Bridge" to "Legs",
         "Glute Kickback (Cable)" to "Legs",
         "Hip Abduction (Machine)" to "Legs",
+        "Bodyweight Squat" to "Legs",
+        "Box Squat (Barbell)" to "Legs",
+        "Single-Leg Romanian Deadlift (Dumbbell)" to "Legs",
+        "Kettlebell Swing" to "Legs",
+        "Cable Pull-Through" to "Legs",
+        "Leg Press Calf Raise" to "Legs",
+        "Hip Adduction (Machine)" to "Legs",
         // Core
         "Crunch" to "Core",
         "Cable Crunch" to "Core",
@@ -115,5 +135,6 @@ object DefaultExercises {
         "Bicycle Crunch" to "Core",
         "Cable Woodchop" to "Core",
         "Pallof Press" to "Core",
+        "V-up" to "Core",
     )
 }

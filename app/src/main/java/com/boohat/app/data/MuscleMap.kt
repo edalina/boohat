@@ -21,6 +21,7 @@ enum class Muscle(val label: String) {
     QUADS("Quads"),
     HAMSTRINGS("Hamstrings"),
     CALVES("Calves"),
+    ADDUCTORS("Inner thighs"),
 }
 
 /**
@@ -58,6 +59,7 @@ object MuscleMap {
         Movement.KNEE_EXTENSION to t(Muscle.QUADS),
         Movement.KNEE_FLEXION to t(Muscle.HAMSTRINGS),
         Movement.CALF to t(Muscle.CALVES),
+        Movement.ADDUCTION to t(Muscle.ADDUCTORS),
         Movement.CRUNCH to t(Muscle.ABS, helpers = listOf(Muscle.OBLIQUES)),
         Movement.LEG_RAISE to t(Muscle.ABS),
         Movement.ROTATION to t(Muscle.OBLIQUES, helpers = listOf(Muscle.ABS)),
@@ -69,6 +71,9 @@ object MuscleMap {
         "back extension|hyperextension" to t(Muscle.LOWER_BACK, helpers = listOf(Muscle.GLUTES, Muscle.HAMSTRINGS)),
         "rack pull" to t(Muscle.LOWER_BACK, Muscle.GLUTES, helpers = listOf(Muscle.TRAPS, Muscle.HAMSTRINGS)),
         "abduct" to t(Muscle.GLUTES),
+        "pull-?over" to t(Muscle.CHEST, Muscle.LATS, helpers = listOf(Muscle.TRICEPS)),
+        "diamond" to t(Muscle.TRICEPS, helpers = listOf(Muscle.CHEST, Muscle.FRONT_DELTS)),
+        "(trap|hex)[- ]?bar deadlift" to t(Muscle.QUADS, Muscle.GLUTES, helpers = listOf(Muscle.HAMSTRINGS, Muscle.LOWER_BACK, Muscle.TRAPS)),
         "close-?grip bench|close grip bench" to t(Muscle.TRICEPS, helpers = listOf(Muscle.CHEST, Muscle.FRONT_DELTS)),
         "pike" to t(Muscle.FRONT_DELTS, helpers = listOf(Muscle.TRICEPS)),
         "upright row" to t(Muscle.SIDE_DELTS, Muscle.TRAPS),

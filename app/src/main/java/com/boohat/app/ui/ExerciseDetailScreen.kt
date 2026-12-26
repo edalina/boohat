@@ -26,11 +26,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.boohat.app.data.ExerciseGuides
 import com.boohat.app.data.ExerciseSetRecord
+import com.boohat.app.ui.drawings.previews
 import com.boohat.app.ui.theme.CardShape
 import com.boohat.app.ui.theme.Ink
 import com.boohat.app.ui.theme.Panel
@@ -63,8 +66,9 @@ private enum class Metric(val label: String) {
 fun ExerciseDetailScreen(exerciseId: Long, onBack: () -> Unit) {
     val app = rememberApp()
     val exercise by remember(exerciseId) { app.dao.observeExercise(exerciseId) }.collectAsStateWithLifecycle(null)
-    val records by remember(exerciseId) { app.dao.observeExerciseRecords(exerciseId) }
-        .collectAsStateWithLifecycle(emptyList())
+    val loaded by remember(exerciseId) { app.dao.observeExerciseRecords(exerciseId) }
+        .collectAsStateWithLifecycle(null)
+    val records = loaded.orEmpty()
 
     val sessions = remember(records) {
         records.groupBy { it.workoutId }.values.map { Session(it.first().startedAt, it) }
@@ -72,6 +76,9 @@ fun ExerciseDetailScreen(exerciseId: Long, onBack: () -> Unit) {
     val usesWeight = sessions.any { it.heaviest > 0.0 }
     // Show records in the unit this exercise was last logged in.
     val lbs = records.lastOrNull()?.useLbs ?: Units.lbs
+    // The guide starts open until there are records to show; after a tap, it stays as you left it.
+    var guideToggled by rememberSaveable { mutableStateOf<Boolean?>(null) }
+    val guideOpen = guideToggled ?: (loaded?.isEmpty() == true)
     var metric by remember(usesWeight) { mutableStateOf(if (usesWeight) Metric.E1RM else Metric.REPS) }
 
     Scaffold(
@@ -87,7 +94,21 @@ fun ExerciseDetailScreen(exerciseId: Long, onBack: () -> Unit) {
             item {
                 Text(exercise?.muscleGroup ?: "", color = TextLo)
             }
-            if (sessions.isEmpty()) {
+            exercise?.let { ex ->
+                if (ex.name in previews) {
+                    item(key = "preview") {
+                        Surface(color = Panel, shape = CardShape, modifier = Modifier.fillMaxWidth()) {
+                            ExercisePreview(ex, Modifier.padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 4.dp))
+                        }
+                    }
+                }
+                ExerciseGuides.of(ex.name)?.let { guide ->
+                    item(key = "guide") { GuideCard(guide, guideOpen, onToggle = { guideToggled = !guideOpen }) }
+                }
+            }
+            if (loaded == null) {
+                // Still loading: don't flash "No sets logged yet".
+            } else if (sessions.isEmpty()) {
                 item { EmptyCard("No sets logged yet", "Finish a workout with this exercise to see records.") }
             } else {
                 item {
