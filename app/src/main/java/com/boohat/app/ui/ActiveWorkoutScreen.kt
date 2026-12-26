@@ -9,6 +9,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -477,6 +478,7 @@ private fun ExerciseHeader(
     var menuOpen by remember { mutableStateOf(false) }
     var restPickerOpen by remember { mutableStateOf(false) }
     var progressionOpen by remember { mutableStateOf(false) }
+    var howToOpen by remember { mutableStateOf(false) }
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 16.dp),
@@ -488,13 +490,18 @@ private fun ExerciseHeader(
                 color = Accent,
             )
             Spacer(Modifier.height(4.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            // Wraps when the phone's text size is large.
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
                 RestChip(
                     seconds = ex.item.restSeconds,
                     defaultSeconds = defaultRestSeconds,
                     onClick = { restPickerOpen = true },
                 )
                 if (ex.exercise.tracksWeight) UnitChip(useLbs = ex.item.useLbs, onToggle = onUnitToggle)
+                if (hasHowTo(ex.exercise.name)) HowToChip(onClick = { howToOpen = true })
             }
             if (showProgress) {
                 Spacer(Modifier.height(6.dp))
@@ -522,6 +529,7 @@ private fun ExerciseHeader(
             }
         }
     }
+    if (howToOpen) HowToSheet(ex.exercise, onDismiss = { howToOpen = false })
     if (progressionOpen) {
         ProgressionDialog(
             exercise = ex.exercise,
